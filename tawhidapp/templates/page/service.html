@@ -1,0 +1,45 @@
+{% extends 'base/base.html' %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+      <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Title</label>
+    <input type="text" value="{{service.title| default:""}}" name="title" class="form-control" id="exampleInputPassword1">
+  </div>
+    <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Duration</label>
+    <input type="number" value="{{service.duration| default:""}}" name="duration" class="form-control" id="exampleInputPassword1">
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Price</label>
+    <input type="text" value="{{service.price| default:""}}" name="price" class="form-control" id="exampleInputPassword1">
+  </div>
+
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+<hr>
+<hr>
+<hr>
+
+{% for se in services %}
+
+<div class="card" style="width: 18rem;">
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item">{{se.title}}</li>
+    <li class="list-group-item">{{se.duration}}</li>
+    <li class="list-group-item">{{se.price}}</li>
+     <div class="btn">
+          <a href="{% url 'serviceEdit' se.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
+          <a href="{% url 'serviceDelete' se.id %}" class="btn btn-sm btn-outline-danger">Delete</a>
+       </div>
+  
+  </ul>
+</div>
+
+
+{% endfor %}
+
+
+{% endblock %}
